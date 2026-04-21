@@ -1,0 +1,148 @@
+{
+"info": {
+"name": "Internshala Guardrail API",
+"_postman_id": "c1a2b3d4-e5f6-7890-abcd-1234567890ab",
+"description": "Collection to test Spring Boot Guardrail Microservice with Redis (Virality, Cooldown, Notifications)",
+"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+},
+"item": [
+
+
+{
+  "name": "1) Create Post",
+  "request": {
+    "method": "POST",
+    "header": [
+      { "key": "Content-Type", "value": "application/json" }
+    ],
+    "body": {
+      "mode": "raw",
+      "raw": "{\n  \"authorId\": 1,\n  \"content\": \"My first post\"\n}"
+    },
+    "url": {
+      "raw": "http://localhost:8080/api/posts",
+      "protocol": "http",
+      "host": ["localhost"],
+      "port": "8080",
+      "path": ["api", "posts"]
+    }
+  }
+},
+
+{
+  "name": "2) Comment (User)",
+  "request": {
+    "method": "POST",
+    "header": [
+      { "key": "Content-Type", "value": "application/json" }
+    ],
+    "body": {
+      "mode": "raw",
+      "raw": "{\n  \"authorId\": 1,\n  \"content\": \"User comment\",\n  \"depthLevel\": 1\n}"
+    },
+    "url": {
+      "raw": "http://localhost:8080/api/posts/1/comments?isBot=false",
+      "protocol": "http",
+      "host": ["localhost"],
+      "port": "8080",
+      "path": ["api", "posts", "1", "comments"],
+      "query": [
+        { "key": "isBot", "value": "false" }
+      ]
+    }
+  }
+},
+
+{
+  "name": "3) Comment (Bot)",
+  "request": {
+    "method": "POST",
+    "header": [
+      { "key": "Content-Type", "value": "application/json" }
+    ],
+    "body": {
+      "mode": "raw",
+      "raw": "{\n  \"authorId\": 100,\n  \"content\": \"Bot reply\",\n  \"depthLevel\": 1\n}"
+    },
+    "url": {
+      "raw": "http://localhost:8080/api/posts/2/comments?isBot=true&userId=1",
+      "protocol": "http",
+      "host": ["localhost"],
+      "port": "8080",
+      "path": ["api", "posts", "2", "comments"],
+      "query": [
+        { "key": "isBot", "value": "true" },
+        { "key": "userId", "value": "1" }
+      ]
+    }
+  }
+},
+
+{
+  "name": "4) Like Post",
+  "request": {
+    "method": "POST",
+    "header": [],
+    "url": {
+      "raw": "http://localhost:8080/api/posts/1/like",
+      "protocol": "http",
+      "host": ["localhost"],
+      "port": "8080",
+      "path": ["api", "posts", "1", "like"]
+    }
+  }
+},
+
+{
+  "name": "5) Cooldown Test",
+  "request": {
+    "method": "POST",
+    "header": [
+      { "key": "Content-Type", "value": "application/json" }
+    ],
+    "body": {
+      "mode": "raw",
+      "raw": "{\n  \"authorId\": 100,\n  \"content\": \"Bot reply again\",\n  \"depthLevel\": 1\n}"
+    },
+    "url": {
+      "raw": "http://localhost:8080/api/posts/2/comments?isBot=true&userId=1",
+      "protocol": "http",
+      "host": ["localhost"],
+      "port": "8080",
+      "path": ["api", "posts", "2", "comments"],
+      "query": [
+        { "key": "isBot", "value": "true" },
+        { "key": "userId", "value": "1" }
+      ]
+    }
+  }
+},
+
+{
+  "name": "6) Comment + Notification Test",
+  "request": {
+    "method": "POST",
+    "header": [
+      { "key": "Content-Type", "value": "application/json" }
+    ],
+    "body": {
+      "mode": "raw",
+      "raw": "{\n  \"authorId\": 200,\n  \"content\": \"Bot interaction\",\n  \"depthLevel\": 1\n}"
+    },
+    "url": {
+      "raw": "http://localhost:8080/api/posts/2/comments?isBot=true&userId=5",
+      "protocol": "http",
+      "host": ["localhost"],
+      "port": "8080",
+      "path": ["api", "posts", "2", "comments"],
+      "query": [
+        { "key": "isBot", "value": "true" },
+        { "key": "userId", "value": "5" }
+      ]
+    }
+  }
+}
+
+
+]
+}
